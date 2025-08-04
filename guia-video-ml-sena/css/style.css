@@ -1,0 +1,564 @@
+/* Variables CSS para colores y fuentes (facilita la modificación) */
+:root {
+    --primary-color: #2c3e50; /* Azul oscuro, casi negro */
+    --secondary-color: #3498db; /* Azul vibrante */
+    --accent-color: #2ecc71; /* Verde esmeralda */
+    --danger-color: #e74c3c; /* Rojo para advertencias */
+    --text-color: #333;
+    --light-bg: #f8f9fa; /* Fondo claro */
+    --card-bg: #ffffff;
+    --border-color: #ddd;
+
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+/* Estilos Generales y Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.7;
+    color: var(--text-color);
+    background-color: var(--light-bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ocupa al menos el alto de la ventana */
+}
+
+.container {
+    max-width: 1000px; /* Ancho un poco más compacto para una guía de lectura */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Encabezado (Header) */
+header {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 1.2rem 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+header h1 {
+    font-family: var(--font-heading);
+    font-size: 2.2em;
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+    justify-content: center;
+}
+
+header nav ul li {
+    margin: 0 10px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.95em;
+}
+
+header nav ul li a:hover,
+header nav ul li a:focus {
+    background-color: var(--secondary-color);
+    color: #fff;
+}
+
+/* Sección Principal (Main) */
+main {
+    flex-grow: 1; /* Permite que el contenido principal ocupe el espacio restante */
+    padding: 40px 0;
+}
+
+.hero-section {
+    background: linear-gradient(to right, var(--primary-color), #34495e);
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 450px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero-content h2 {
+    color: #fff;
+    font-size: 3em;
+    margin-bottom: 20px;
+    position: relative; /* Para el ::after */
+    padding-bottom: 15px;
+}
+
+.hero-content h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 5px;
+    background-color: var(--secondary-color);
+    border-radius: 3px;
+}
+
+
+.content-section {
+    background-color: var(--card-bg);
+    padding: 40px 25px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.content-section:first-of-type {
+    padding-top: 50px;
+}
+
+.content-section:last-of-type {
+    margin-bottom: 0;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 2.3em;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--secondary-color);
+    border-radius: 2px;
+}
+
+h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+    color: var(--secondary-color);
+    margin-top: 20px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: 10px;
+}
+
+h4 {
+    font-family: var(--font-body);
+    font-size: 1.25em;
+    color: var(--primary-color);
+    margin-top: 25px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--accent-color);
+    padding-left: 12px;
+}
+
+p {
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+ul {
+    list-style: none; /* Quitamos los puntos por defecto */
+    margin-left: 0; /* Aseguramos que no haya margen izquierdo por defecto */
+    margin-bottom: 15px;
+}
+
+ul li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 28px; /* Espacio para el icono personalizado */
+}
+
+ul li::before {
+    content: '\f058'; /* Código para Font Awesome Check Circle */
+    font-family: 'Font Awesome 6 Free'; /* Asegura que usa Font Awesome */
+    font-weight: 900; /* Para iconos sólidos */
+    color: var(--secondary-color); /* Color del icono */
+    display: inline-block;
+    width: 1.5em; /* Ancho para el icono */
+    margin-left: -1.5em; /* Mueve el icono a la izquierda */
+    position: absolute;
+    left: 0;
+    top: 2px; /* Ajuste vertical */
+}
+
+.content-block {
+    background-color: var(--light-bg);
+    padding: 30px;
+    border-radius: 8px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid var(--secondary-color);
+}
+
+.content-block p:last-child,
+.content-block ul:last-child {
+    margin-bottom: 0; /* Elimina margen inferior del último elemento en el bloque */
+}
+
+.section-description {
+    text-align: center;
+    font-size: 1.15em;
+    margin-bottom: 40px;
+    color: #120325;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 500;
+}
+
+/* Botones de Navegación entre Páginas */
+.navigation-buttons {
+    padding: 30px 20px;
+    background-color: var(--primary-color);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Para que se ajusten en móviles */
+}
+
+.navigation-buttons .container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1000px;
+    gap: 15px; /* Espacio entre botones */
+}
+
+.btn {
+    display: inline-flex;
+    background-color: var(--secondary-color);
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    font-size: 1em;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap; /* Evita que el texto del botón se rompa */
+    flex-grow: 1; /* Permite que crezcan para ocupar espacio */
+    max-width: calc(50% - 10px); /* Para dos botones por fila */
+}
+
+.btn:hover {
+    background-color: #2980b9; /* Un azul un poco más oscuro */
+    transform: translateY(-2px);
+}
+
+.btn-prev {
+    background-color: #7f8c8d; /* Gris */
+}
+
+.btn-prev:hover {
+    background-color: #6c7a7b;
+}
+
+.btn-next {
+    background-color: var(--secondary-color);
+}
+
+.btn-next:hover {
+    background-color: #2980b9;
+}
+
+.btn-home {
+    background-color: var(--accent-color);
+}
+
+.btn-home:hover {
+    background-color: #27ae60;
+}
+
+.btn-primary-large {
+    font-size: 1.3em;
+    padding: 15px 35px;
+    margin-top: 30px;
+    max-width: fit-content; /* No crecer tanto en la página de inicio */
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Iconos de sección en h2 */
+h2 .section-icon {
+    font-size: 0.9em; /* Para que el icono sea un poco más pequeño que el texto */
+    color: var(--secondary-color);
+    margin-left: 10px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-color);
+    color: #e0e0e0;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: auto; /* Empuja el footer al final de la página */
+    font-size: 0.9em;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.25);
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+.social-links a {
+    color: #fff;
+    font-size: 1.5em;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--secondary-color);
+}
+
+
+/* Media Queries para Responsividad */
+@media (max-width: 992px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+    header nav ul li {
+        margin: 0 8px;
+    }
+    header nav ul li a {
+        padding: 6px 10px;
+        font-size: 0.9em;
+    }
+    .hero-content h2 {
+        font-size: 2.5em;
+    }
+    h2 {
+        font-size: 2em;
+        gap: 10px;
+    }
+    h3 {
+        font-size: 1.6em;
+        gap: 10px;
+    }
+    h4 {
+        font-size: 1.15em;
+    }
+    .content-section {
+        padding: 30px 20px;
+    }
+    .content-block {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+    header nav ul {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 15px;
+    }
+    header nav ul li {
+        margin: 8px 0;
+        width: 100%;
+        text-align: center;
+    }
+    header nav ul li a {
+        justify-content: center;
+        padding: 10px 0;
+    }
+    .hero-content h2 {
+        font-size: 2em;
+    }
+    h2 {
+        font-size: 1.8em;
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+    h3 {
+        font-size: 1.5em;
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 15px;
+    }
+    .content-section {
+        padding: 25px 15px;
+    }
+    .content-block {
+        padding: 20px;
+    }
+    .navigation-buttons .container {
+        flex-direction: column; /* Botones apilados en móviles */
+    }
+    .btn {
+        max-width: 100%; /* Ocupar todo el ancho */
+        margin-bottom: 10px; /* Espacio entre botones apilados */
+    }
+    .btn:last-child {
+        margin-bottom: 0;
+    }
+    .btn-primary-large {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.6em;
+    }
+    .hero-content h2 {
+        font-size: 1.8em;
+    }
+    h2 {
+        font-size: 1.6em;
+    }
+    h3 {
+        font-size: 1.3em;
+    }
+    h4 {
+        font-size: 1.1em;
+    }
+    .container {
+        padding: 15px;
+    }
+    .content-section {
+        padding: 20px 10px;
+    }
+    .content-block {
+        padding: 15px;
+    }
+    ul li {
+        padding-left: 20px;
+    }
+    ul li::before {
+        width: 1em;
+        margin-left: -1em;
+    }
+}
+/* Estilos para el bloque de información del autor */
+.author-info-block {
+    background-color: rgba(255, 255, 255, 0.1); /* Fondo semitransparente */
+    padding: 25px;
+    border-radius: 8px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+    text-align: center;
+}
+
+.author-info-block h4 {
+    color: #fff;
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-left: none; /* No necesitamos el borde lateral aquí */
+    padding-left: 0;
+}
+
+.author-info-block p {
+    margin-bottom: 10px;
+    font-size: 1.05em;
+    line-height: 1.6;
+}
+
+.author-info-block p:last-of-type {
+    margin-bottom: 0;
+}
+
+.social-links-intro {
+    margin-top: 20px;
+}
+
+.social-links-intro a {
+    color: #fff;
+    font-size: 1.2em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid #fff;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.social-links-intro a:hover {
+    background-color: #fff;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Ajuste al footer para reflejar el cambio de autor en la intro */
+footer .social-links {
+    display: none; /* Ocultamos los enlaces sociales del footer si ya están en la intro */
+}
